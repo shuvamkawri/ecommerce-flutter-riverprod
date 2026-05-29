@@ -96,7 +96,7 @@ abstract class BaseDatasource {
     try {
       final response = await client.post(
         _uri(path, queryParameters: queryParameters),
-        headers: headers,
+        headers: {'Content-Type': 'application/json', ...?headers},
         body: body != null ? jsonEncode(body) : null,
       );
       // ignore: avoid_print
@@ -120,7 +120,7 @@ abstract class BaseDatasource {
     try {
       final response = await client.put(
         _uri(path, queryParameters: queryParameters),
-        headers: headers,
+        headers: {'Content-Type': 'application/json', ...?headers},
         body: body != null ? jsonEncode(body) : null,
       );
       // ignore: avoid_print
@@ -144,7 +144,7 @@ abstract class BaseDatasource {
     try {
       final response = await client.patch(
         _uri(path, queryParameters: queryParameters),
-        headers: headers,
+        headers: {'Content-Type': 'application/json', ...?headers},
         body: body != null ? jsonEncode(body) : null,
       );
       // ignore: avoid_print
