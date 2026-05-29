@@ -9,6 +9,7 @@ const options = {
       description: 'REST API for the Flutter Ecommerce app — admin panel backed by Express + MongoDB. All responses mirror the dummyjson.com shape so the Flutter client works with zero changes beyond the base URL.',
     },
     servers: [
+      { url: 'https://ecommerce-flutter-riverprod.onrender.com', description: 'Production server' },
       { url: 'http://localhost:5000', description: 'Local development' },
     ],
     components: {
