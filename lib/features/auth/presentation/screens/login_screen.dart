@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/auth_provider.dart';
 import '../../../products/presentation/screens/products_screen.dart';
 import '../../../../core/theme/app_theme.dart';
+import 'register_screen.dart';
 
 // LoginScreen — ConsumerStatefulWidget because it owns form controllers.
 class LoginScreen extends ConsumerStatefulWidget {
@@ -171,6 +172,32 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       style: TextStyle(color: AppTheme.textSecondary),
                     ),
                   ),
+                ),
+                const SizedBox(height: 8),
+
+                // Create account link
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text(
+                      "Don't have an account? ",
+                      style: TextStyle(color: AppTheme.textSecondary),
+                    ),
+                    GestureDetector(
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => const RegisterScreen()),
+                      ),
+                      child: Text(
+                        'Create Account',
+                        style: TextStyle(
+                          color: AppTheme.primary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

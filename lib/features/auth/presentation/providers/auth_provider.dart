@@ -48,6 +48,32 @@ class AuthNotifier extends AsyncNotifier<User?> {
     );
   }
 
+  Future<String?> register({
+    required String firstName,
+    required String lastName,
+    required String email,
+    required String password,
+  }) async {
+    state = const AsyncLoading();
+    final repo = ref.read(authRepositoryProvider);
+    final result = await repo.register(
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      password: password,
+    );
+    return result.fold(
+      onSuccess: (user) {
+        state = AsyncData(user);
+        return null;
+      },
+      onFailure: (msg, _) {
+        state = AsyncData(state.valueOrNull);
+        return msg;
+      },
+    );
+  }
+
   Future<void> logout() async {
     final repo = ref.read(authRepositoryProvider);
     await repo.logout();

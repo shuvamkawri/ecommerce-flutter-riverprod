@@ -21,6 +21,24 @@ class AuthRemoteDatasource extends BaseDatasource {
     );
   }
 
+  Future<Result<UserModel>> register({
+    required String firstName,
+    required String lastName,
+    required String email,
+    required String password,
+  }) async {
+    return post<UserModel>(
+      ApiConstants.register,
+      body: {
+        'firstName': firstName,
+        'lastName': lastName,
+        'email': email,
+        'password': password,
+      },
+      fromJson: (json) => UserModel.fromJson(json as Map<String, dynamic>),
+    );
+  }
+
   Future<Result<UserModel>> getProfile() async {
     return get<UserModel>(
       ApiConstants.me,

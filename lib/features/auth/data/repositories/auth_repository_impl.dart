@@ -32,6 +32,33 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Result<User>> register({
+    required String firstName,
+    required String lastName,
+    required String email,
+    required String password,
+  }) async {
+    final result = await _remoteDs.register(
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      password: password,
+    );
+    final model = result.dataOrNull;
+    if (model != null) {
+      if (model.token != null) {
+        await _prefs.setString(AppConstants.tokenKey, model.token!);
+      }
+      if (model.refreshToken != null) {
+        await _prefs.setString(AppConstants.refreshTokenKey, model.refreshToken!);
+      }
+      await _prefs.setString(AppConstants.userIdKey, model.id.toString());
+      return Success(model);
+    }
+    return Failure(result.errorOrNull ?? 'Registration failed');
+  }
+
+  @override
   Future<Result<void>> logout() async {
     await _prefs.remove(AppConstants.tokenKey);
     await _prefs.remove(AppConstants.refreshTokenKey);
