@@ -16,7 +16,7 @@ class UserModel extends User {
       firstName: json['firstName'] as String,
       lastName: json['lastName'] as String,
       email: json['email'] as String,
-      token: json['accessToken'] as String?,
+      token: (json['token'] ?? json['accessToken']) as String?,
       refreshToken: json['refreshToken'] as String?,
     );
   }

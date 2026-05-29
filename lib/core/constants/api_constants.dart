@@ -12,11 +12,10 @@ class ApiConstants {
   // ── Base URLs ──────────────────────────────────────────────────────────────
   // dummyjson.com is our free mock REST API for development.
   // Swap baseUrl to baseUrlProd when real backend is ready.
-  static const String baseUrlDev  = 'https://dummyjson.com';
-  static const String baseUrlProd = 'https://api.yourshop.com'; // TODO: set real prod URL
+  static const String baseUrlDev  = 'https://ecommerce-flutter-riverprod.onrender.com';
+  static const String baseUrlProd = 'https://ecommerce-flutter-riverprod.onrender.com';
 
-  // Drive via --dart-define=ENV=prod to toggle without code change:
-  // flutter run --dart-define=ENV=prod
+  // Override at run time: flutter run --dart-define=BASE_URL=http://10.0.2.2:5000
   static const String baseUrl = String.fromEnvironment('BASE_URL', defaultValue: baseUrlDev);
 
   // ── Timeouts (milliseconds) ────────────────────────────────────────────────

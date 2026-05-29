@@ -60,10 +60,8 @@ class ProductsRemoteDatasource extends BaseDatasource {
   Future<Result<List<String>>> getCategories() async {
     return get<List<String>>(
       ApiConstants.categories,
-      // dummyjson returns a list of category objects: [{"slug":"...","name":"..."}]
-      fromJson: (json) => (json as List)
-          .map((e) => e['slug'] as String)
-          .toList(),
+      // Our backend returns a plain string array: ["smartphones","laptops",...]
+      fromJson: (json) => (json as List).map((e) => e as String).toList(),
     );
   }
 }

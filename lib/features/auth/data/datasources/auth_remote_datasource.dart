@@ -16,7 +16,7 @@ class AuthRemoteDatasource extends BaseDatasource {
   }) async {
     return post<UserModel>(
       ApiConstants.login,
-      body: {'username': email, 'password': password, 'expiresInMins': 60},
+      body: {'username': email, 'password': password},
       fromJson: (json) => UserModel.fromJson(json as Map<String, dynamic>),
     );
   }

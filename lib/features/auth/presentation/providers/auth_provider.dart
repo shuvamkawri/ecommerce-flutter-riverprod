@@ -1,31 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/entities/user.dart';
 import '../../domain/repositories/auth_repository.dart';
+import '../../data/datasources/auth_remote_datasource.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../../../core/providers/core_providers.dart';
 import '../../../../core/utils/result.dart';
 
-// ── Repository provider ────────────────────────────────────────────────────────
-final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  final prefs = ref.watch(sharedPreferencesProvider);
-  return AuthRepositoryImpl(prefs);
+final authRemoteDatasourceProvider = Provider<AuthRemoteDatasource>((ref) {
+  return AuthRemoteDatasource(ref.watch(httpClientProvider));
 });
 
-// ── Auth state ─────────────────────────────────────────────────────────────────
-// WHY AsyncNotifier:
-//  • Initial state check (getCurrentUser) is async — we must await it.
-//  • Login / logout are also async mutations — we update state after each.
-//  • The UI reads authProvider.when(data, loading, error) and rebuilds on any
-//    state change without manual bool flags like isLoading, isLoggedIn.
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  return AuthRepositoryImpl(
+    ref.watch(sharedPreferencesProvider),
+    ref.watch(authRemoteDatasourceProvider),
+  );
+});
 
 class AuthNotifier extends AsyncNotifier<User?> {
   @override
   Future<User?> build() async {
-    // Check persisted session on startup.
     final repo = ref.read(authRepositoryProvider);
     final result = await repo.getCurrentUser();
-    // fold unwraps Result<User?> — on success returns the user (may be null),
-    // on failure treats it as "not logged in" rather than an error.
     return result.fold(
       onSuccess: (user) => user,
       onFailure: (msg, code) => null,
@@ -43,12 +39,11 @@ class AuthNotifier extends AsyncNotifier<User?> {
     return result.fold(
       onSuccess: (user) {
         state = AsyncData(user);
-        return null; // null = no error
+        return null;
       },
       onFailure: (msg, _) {
-        // Restore previous data (null = logged out) while surfacing the error.
         state = AsyncData(state.valueOrNull);
-        return msg; // return error message to the screen
+        return msg;
       },
     );
   }
@@ -64,9 +59,6 @@ final authProvider = AsyncNotifierProvider<AuthNotifier, User?>(
   AuthNotifier.new,
 );
 
-// Convenient derived provider: true when a user is logged in.
-// WHY a separate provider: widgets that only care about login status rebuild
-// only when that bool changes, not on every User field update.
 final isLoggedInProvider = Provider<bool>((ref) {
   return ref.watch(authProvider).valueOrNull != null;
 });
