@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ecommerce-api
+    env: node
+    region: singapore          # closest to India
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      # Set these manually in Render dashboard → Environment:
+      # MONGO_URI          = your Atlas connection string
+      # JWT_SECRET         = a long random string
+      # JWT_REFRESH_SECRET = another long random string

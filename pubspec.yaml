@@ -1,0 +1,38 @@
+name: ecommerce_riverpod
+description: "E-Commerce app with Riverpod state management — clean architecture"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # ── State Management ────────────────────────────────────────────────────────
+  # flutter_riverpod: compile-safe reactive state management.
+  # WHY Riverpod over Provider/Bloc: providers live outside the widget tree —
+  # no BuildContext needed, auto-dispose when unused, easily overridden in tests.
+  flutter_riverpod: ^2.5.1
+
+  # ── Networking ──────────────────────────────────────────────────────────────
+  # http: official Dart HTTP client — lightweight, no extra config needed.
+  # WHY http over dio: simpler API, first-party Dart package, no interceptor
+  # complexity; auth headers are injected via a custom BaseClient subclass.
+  http: ^1.2.1
+
+  # ── Local Storage ───────────────────────────────────────────────────────────
+  # shared_preferences: lightweight key-value store for tokens and cart cache.
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
